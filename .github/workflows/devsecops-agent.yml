@@ -1,0 +1,31 @@
+name: AI DevSecOps Agent Scan
+
+# This tells GitHub to run the script every time someone pushes code or opens a PR
+on: [push, pull_request]
+
+jobs:
+  ai-security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download the code from the repository into the runner environment
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Set up Python on the runner machine
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      # 3. Install the google-genai library
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # 4. Execute your Python agent script using the secure API Key
+      - name: Run AI DevSecOps Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python run_agent_scan.py
